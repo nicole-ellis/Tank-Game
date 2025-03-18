@@ -2,12 +2,42 @@
 
 
 #include "A01_TankGamePlayerPawn.h"
+#include "InventoryActorComponent.h"
 
 // Sets default values
 AA01_TankGamePlayerPawn::AA01_TankGamePlayerPawn()
 {
  	// Set this pawn to call Tick() every frame.  You can turn this off to improve performance if you don't need it.
 	PrimaryActorTick.bCanEverTick = true;
+
+	// Create a Root Component to attach everything to
+	RootComponent = CreateDefaultSubobject<USceneComponent>(TEXT("Root Component"));
+
+	// Setup Tank Mesh Components
+	TankBody = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("Tank Body"));
+	TankBody->SetupAttachment(RootComponent);
+	TankTurret = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("Tank Turret"));
+	TankTurret->SetupAttachment(TankBody);
+	TankBarrel = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("Tank Barrel"));
+	TankBarrel->SetupAttachment(TankTurret);
+	// Setup each of the wheels
+	WheelLeftOne = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("Wheel Left One"));
+	WheelLeftTwo = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("Wheel Left Two"));
+	WheelLeftThree = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("Wheel Left Three"));
+	WheelLeftFour = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("Wheel Left Four"));
+	WheelRightOne = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("Wheel Right One"));
+	WheelRightTwo = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("Wheel Right Two"));
+	WheelRightThree = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("Wheel Right Three"));
+	WheelRightFour = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("Wheel Right Four"));
+
+	WheelLeftOne->SetupAttachment(TankBody);
+	WheelLeftTwo->SetupAttachment(TankBody);
+	WheelLeftThree->SetupAttachment(TankBody);
+	WheelLeftFour->SetupAttachment(TankBody);
+	WheelRightOne->SetupAttachment(TankBody);
+	WheelRightTwo->SetupAttachment(TankBody);
+	WheelRightThree->SetupAttachment(TankBody);
+	WheelRightFour->SetupAttachment(TankBody);
 	
 	// Create a camera boom (pulls in towards the player if there is a collision)
 	CameraBoom = CreateDefaultSubobject<USpringArmComponent>(TEXT("CameraBoom"));
@@ -20,6 +50,57 @@ AA01_TankGamePlayerPawn::AA01_TankGamePlayerPawn()
 	FollowCamera->SetupAttachment(CameraBoom, USpringArmComponent::SocketName); // Attach the camera to the end of the boom and let the boom adjust to match the controller orientation
 	FollowCamera->bUsePawnControlRotation = false; // Camera does not rotate relative to arm
 
+	InventoryComponent = CreateDefaultSubobject<UInventoryActorComponent>(TEXT("Inventory Component"));
+}
+
+void AA01_TankGamePlayerPawn::Move(const FInputActionValue& Value)
+{
+	FVector2D InputAxis = Value.Get<FVector2D>();
+	MovementAxis = FVector(InputAxis.X, InputAxis.Y, 0);
+}
+
+void AA01_TankGamePlayerPawn::MoveEnd()
+{
+	MovementAxis = FVector::Zero();
+}
+
+void AA01_TankGamePlayerPawn::ToggleInventory()
+{
+	// RefreshInventory references InventoryComponent
+	InventoryWidget->RefreshInventory(InventoryComponent->GetAllItems());
+	
+	// So engine does not crash
+	APlayerController* PlayerController = Cast<APlayerController>(Controller);
+
+	if (!PlayerController)
+		return;
+
+	// Check if inventory is open or closed
+	if (bIsInventoryOpen)
+	{
+		PlayerController->SetInputMode(FInputModeGameOnly());
+		InventoryWidget->RemoveFromParent();
+		PlayerController->bShowMouseCursor = false;
+	}
+	else
+	{
+		InventoryWidget->AddToViewport();
+		InventoryWidget->RefreshInventory(InventoryItems);
+		PlayerController->SetInputMode(FInputModeGameAndUI());
+		PlayerController->bShowMouseCursor = true;
+	}
+
+	bIsInventoryOpen = !bIsInventoryOpen;
+}
+
+bool AA01_TankGamePlayerPawn::AddItem(UItemObject* NewItem)
+{
+	return InventoryComponent->AddItem(NewItem);
+}
+
+void AA01_TankGamePlayerPawn::CreateDefaultItems()
+{
+	
 }
 
 // Called when the game starts or when spawned
@@ -41,8 +122,6 @@ void AA01_TankGamePlayerPawn::BeginPlay()
 			InventoryWidget->AddToViewport();
 			InventoryWidget->Owner = this; 
 		}
-
-		CreateDefaultItems();
 	}
 }
 
@@ -50,56 +129,44 @@ void AA01_TankGamePlayerPawn::BeginPlay()
 void AA01_TankGamePlayerPawn::Tick(float DeltaTime)
 {
 	Super::Tick(DeltaTime);
+
+	if (MovementAxis.Size() > 0)
+	{
+		FVector MovementAmount = MovementAxis;
+		MovementAmount.Normalize();
+		MovementAmount *= TankSpeed * DeltaTime;
+
+		SetActorLocation(MovementAmount + GetActorLocation());
+	}
 }
 
 // Called to bind functionality to input
 void AA01_TankGamePlayerPawn::SetupPlayerInputComponent(UInputComponent* PlayerInputComponent)
 {
 	Super::SetupPlayerInputComponent(PlayerInputComponent);
+
+	if (UEnhancedInputComponent* EnhancedInputComponent = Cast<UEnhancedInputComponent>(PlayerInputComponent))
+	{
+		// Moving
+		EnhancedInputComponent->BindAction(MoveAction, ETriggerEvent::Triggered, this, &AA01_TankGamePlayerPawn::Move);
+		EnhancedInputComponent->BindAction(MoveAction, ETriggerEvent::Completed, this, &AA01_TankGamePlayerPawn::MoveEnd);
+		// Open/Close Inventory
+		EnhancedInputComponent->BindAction(InventoryAction, ETriggerEvent::Started, this, &AA01_TankGamePlayerPawn::ToggleInventory);
+	}
 }
 
 UItemObject* AA01_TankGamePlayerPawn::GetItemAtIndex(int32 Index)
 {
-	if (Index >= InventoryItems.Num() || Index < 0)
-	{
-		return nullptr;
-	}
-	return InventoryItems[Index];
+	return InventoryComponent->GetItemAtIndex(Index);
 }
 
 void AA01_TankGamePlayerPawn::DeleteItemAtIndex(int32 Index)
 {
-	if (Index >= InventoryItems.Num() || Index < 0)
-	{
-		return;
-	}
-	InventoryItems.RemoveAt(Index);
-	InventoryWidget->RefreshInventory(InventoryItems);
+	InventoryComponent->DeleteItemAtIndex(Index);
+	InventoryWidget->RefreshInventory(InventoryComponent->GetAllItems());
 }
-
-void AA01_TankGamePlayerPawn::CreateDefaultItems()
-{
-	UItemObject* TempItem;
-
-	TempItem = NewObject<UItemObject>();
-	TempItem->SetName("Health");
-	TempItem->SetDescription("A potion to recover lost health");
-	InventoryItems.Add(TempItem);
-
-	TempItem = NewObject<UItemObject>();
-	TempItem->SetName("Speed");
-	TempItem->SetDescription("Makes you faster for 10 seconds");
-	InventoryItems.Add(TempItem);
-
-	TempItem = NewObject<UItemObject>();
-	TempItem->SetName("Shrink");
-	TempItem->SetDescription("Makes you shrink for 10 seconds");
-	InventoryItems.Add(TempItem);
-
-	TempItem = NewObject<UItemObject>();
-	TempItem->SetName("Freeze");
-	TempItem->SetDescription("Makes you freeze time for 10 seconds");
-	InventoryItems.Add(TempItem);
-
-	InventoryWidget->RefreshInventory(InventoryItems);
-}
+	
+UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Inventory")
+class UInventoryActorComponent* InventoryComponent;
+	
+bool AddItem(UItemObject* NewItem);
