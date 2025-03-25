@@ -94,6 +94,8 @@ public:
 	class UInventoryActorComponent* InventoryComponent;
 
 	bool AddItem(UItemObject* NewItem);
+
+	void UseItem(int Index);
 	
 protected:
 	// Called when the game starts or when spawned

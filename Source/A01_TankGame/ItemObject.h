@@ -6,19 +6,23 @@
 #include "UObject/NoExportTypes.h"
 #include "ItemObject.generated.h"
 
+class AA01_TankGamePlayerPawn;
 /**
  * 
  */
-UCLASS()
+UCLASS(BlueprintType, Blueprintable, EditInlineNew, DefaultToInstanced)
 class A01_TANKGAME_API UItemObject : public UObject
 {
 	GENERATED_BODY()
-	
+
 	protected:
+		UPROPERTY(EditAnywhere, BlueprintReadWrite);
 		FString ItemName;
+		UPROPERTY(EditAnywhere, BlueprintReadWrite);
 		FString ItemDescription;
 	
 	public:
+	
 		UItemObject();
 
 		void SetName(FString Name);
@@ -26,4 +30,6 @@ class A01_TANKGAME_API UItemObject : public UObject
 	
 		FString GetName();
 		FString GetDescription();
+
+		virtual void UseItem(AA01_TankGamePlayerPawn* Character);
 };

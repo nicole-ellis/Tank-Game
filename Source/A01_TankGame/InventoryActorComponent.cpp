@@ -29,6 +29,13 @@ UItemObject* UInventoryActorComponent::GetItemAtIndex(int Index)
 
 bool UInventoryActorComponent::UseItemAtIndex(int Index, AA01_TankGamePlayerPawn* Pawn)
 {
+	if (Index >= InventoryItems.Num() || 0)
+	{
+		return false;
+	}
+	UItemObject* UsedItem = InventoryItems[Index];
+	UsedItem->UseItem(Pawn);
+	InventoryItems.RemoveAt(Index);
 	return true;
 }
 

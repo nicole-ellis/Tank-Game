@@ -28,3 +28,7 @@ FString UItemObject::GetDescription()
 {
 	return ItemDescription;
 }
+
+void UItemObject::UseItem(AA01_TankGamePlayerPawn* Character)
+{
+}

@@ -60,7 +60,10 @@ void UInventoryWidget::OnButtonWasClicked(UItemButtonWidget* Button)
 
 void UInventoryWidget::OnUseButtonClicked()
 {
-	
+	Owner->UseItem(SelectedItemIndex);
+	SelectedItemIndex = -1;
+	ItemNameTextBlock->SetText(FText::FromString("No Item Selected"));
+	ItemDescriptionTextBlock->SetText(FText::FromString("No Item Selected"));
 }
 
 void UInventoryWidget::OnDeleteButtonClicked()

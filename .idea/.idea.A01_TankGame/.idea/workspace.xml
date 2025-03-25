@@ -13,10 +13,13 @@
   <component name="ChangeListManager">
     <list default="true" id="87d2fb32-a132-4f46-8c56-148d838b0404" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.A01_TankGame/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.A01_TankGame/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Content/Levels/MainLevel.umap" beforeDir="false" afterPath="$PROJECT_DIR$/Content/Levels/MainLevel.umap" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Source/A01_TankGame/A01_TankGamePlayerPawn.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Source/A01_TankGame/A01_TankGamePlayerPawn.cpp" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Source/A01_TankGame/A01_TankGamePlayerPawn.h" beforeDir="false" afterPath="$PROJECT_DIR$/Source/A01_TankGame/A01_TankGamePlayerPawn.h" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Source/A01_TankGame/InventoryActorComponent.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Source/A01_TankGame/InventoryActorComponent.cpp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Source/A01_TankGame/InventoryActorComponent.h" beforeDir="false" afterPath="$PROJECT_DIR$/Source/A01_TankGame/InventoryActorComponent.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Source/A01_TankGame/InventoryWidget.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Source/A01_TankGame/InventoryWidget.cpp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Source/A01_TankGame/ItemObject.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Source/A01_TankGame/ItemObject.cpp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Source/A01_TankGame/ItemObject.h" beforeDir="false" afterPath="$PROJECT_DIR$/Source/A01_TankGame/ItemObject.h" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -28,6 +31,8 @@
   </component>
   <component name="HighlightingSettingsPerFile">
     <setting file="file://$PROJECT_DIR$/../../../../../Program Files/Epic Games/UE_5.5/Engine/Source/Runtime/Engine/Classes/Engine/StaticMesh.h" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Source/A01_TankGame/PickupItem.h" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Source/A01_TankGame/SpeedBoostItem.h" root0="FORCE_HIGHLIGHTING" />
   </component>
   <component name="MetaFilesCheckinStateConfiguration" checkMetaFiles="true" />
   <component name="ProjectColorInfo">{
@@ -146,7 +151,7 @@
       <updated>1742295465722</updated>
       <workItem from="1742295467606" duration="7924000" />
       <workItem from="1742883107693" duration="2037000" />
-      <workItem from="1742885204544" duration="661000" />
+      <workItem from="1742885204544" duration="7225000" />
     </task>
     <servers />
   </component>
