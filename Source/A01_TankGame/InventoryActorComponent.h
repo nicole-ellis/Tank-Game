@@ -4,6 +4,8 @@
 
 #include "CoreMinimal.h"
 #include "GameFramework/Actor.h"
+#include "ItemObject.h"
+#include "A01_TankGamePlayerPawn.h"
 #include "InventoryActorComponent.generated.h"
 
 UCLASS()
@@ -21,7 +23,7 @@ public:
 	bool UseItemAtIndex(int Index, AA01_TankGamePlayerPawn* Pawn);
 	bool DeleteItemAtIndex(int Index);
 	bool AddItem(UItemObject* NewItem);
-
+	void CreateDefaultItems();
 
 protected:
 	// Called when the game starts or when spawned
@@ -30,7 +32,7 @@ protected:
 	// Declaring variables
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Inventory")
 	int InventorySize;
-	
-
-	
+	UPROPERTY()
+	TArray<UItemObject*> InventoryItems;
+};
 

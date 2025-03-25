@@ -52,7 +52,27 @@ bool UInventoryActorComponent::AddItem(UItemObject* NewItem)
 
 void UInventoryActorComponent::CreateDefaultItems()
 {
-	return true;
+	UItemObject* TempItem;
+	
+    TempItem = NewObject<UItemObject>();
+    TempItem->SetName("Health");
+    TempItem->SetDescription("A potion to recover lost health");
+    InventoryItems.Add(TempItem);
+	
+    TempItem = NewObject<UItemObject>();
+    TempItem->SetName("Speed");
+    TempItem->SetDescription("Makes you faster for 10 seconds");
+    InventoryItems.Add(TempItem);
+    
+    TempItem = NewObject<UItemObject>();
+    TempItem->SetName("Shrink");
+    TempItem->SetDescription("Makes you shrink for 10 seconds");
+    InventoryItems.Add(TempItem);
+	
+    TempItem = NewObject<UItemObject>();
+    TempItem->SetName("Freeze");
+    TempItem->SetDescription("Makes you freeze time for 10 seconds");
+    InventoryItems.Add(TempItem);
 }
 
 // Called when the game starts or when spawned

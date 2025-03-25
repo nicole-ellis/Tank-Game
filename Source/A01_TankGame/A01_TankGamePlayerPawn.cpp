@@ -85,7 +85,7 @@ void AA01_TankGamePlayerPawn::ToggleInventory()
 	else
 	{
 		InventoryWidget->AddToViewport();
-		InventoryWidget->RefreshInventory(InventoryItems);
+		InventoryWidget->RefreshInventory(InventoryComponent->GetAllItems());
 		PlayerController->SetInputMode(FInputModeGameAndUI());
 		PlayerController->bShowMouseCursor = true;
 	}
@@ -96,11 +96,6 @@ void AA01_TankGamePlayerPawn::ToggleInventory()
 bool AA01_TankGamePlayerPawn::AddItem(UItemObject* NewItem)
 {
 	return InventoryComponent->AddItem(NewItem);
-}
-
-void AA01_TankGamePlayerPawn::CreateDefaultItems()
-{
-	
 }
 
 // Called when the game starts or when spawned
@@ -155,18 +150,13 @@ void AA01_TankGamePlayerPawn::SetupPlayerInputComponent(UInputComponent* PlayerI
 	}
 }
 
-UItemObject* AA01_TankGamePlayerPawn::GetItemAtIndex(int32 Index)
+UItemObject* AA01_TankGamePlayerPawn::GetItemAtIndex(int Index)
 {
 	return InventoryComponent->GetItemAtIndex(Index);
 }
 
-void AA01_TankGamePlayerPawn::DeleteItemAtIndex(int32 Index)
+void AA01_TankGamePlayerPawn::DeleteItemAtIndex(int Index)
 {
 	InventoryComponent->DeleteItemAtIndex(Index);
 	InventoryWidget->RefreshInventory(InventoryComponent->GetAllItems());
 }
-	
-UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Inventory")
-class UInventoryActorComponent* InventoryComponent;
-	
-bool AddItem(UItemObject* NewItem);

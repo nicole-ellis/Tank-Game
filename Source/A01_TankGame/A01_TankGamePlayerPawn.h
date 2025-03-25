@@ -98,9 +98,6 @@ public:
 protected:
 	// Called when the game starts or when spawned
 	virtual void BeginPlay() override;
-	void CreateDefaultItems();
-	UPROPERTY()
-		TArray<UItemObject*> InventoryItems;
 
 public:	
 	// Called every frame
@@ -113,5 +110,5 @@ public:
 	FORCEINLINE USpringArmComponent* GetCameraBoom() const { return CameraBoom; }
 	/** Returns FollowCamera subobject **/
 	FORCEINLINE UCameraComponent* GetFollowCamera() const { return FollowCamera; }
-
+	
 };
