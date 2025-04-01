@@ -104,6 +104,17 @@ void AA01_TankGamePlayerPawn::UseItem(int Index)
 	InventoryWidget->RefreshInventory(InventoryComponent->GetAllItems());
 }
 
+void AA01_TankGamePlayerPawn::DamageTank(float Damage)
+{
+	CurrentHealth -= Damage;
+
+	if(CurrentHealth <= 0)
+	{
+		APlayerController* PlayerController = Cast<APlayerController>(GetController());
+		PlayerController->RestartLevel();
+	}
+}
+
 // Called when the game starts or when spawned
 void AA01_TankGamePlayerPawn::BeginPlay()
 {
