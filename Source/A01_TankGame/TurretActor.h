@@ -60,6 +60,7 @@ public:
 		UStaticMeshComponent* WheelRightThree;
 	UPROPERTY(EditAnywhere,Category = "Tank Meshes")
 		UStaticMeshComponent* WheelRightFour;
+
 protected:
 	// Called when the game starts or when spawned
 	virtual void BeginPlay() override;

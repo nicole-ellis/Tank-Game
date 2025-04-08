@@ -3,6 +3,7 @@
 
 #include "TurretActor.h"
 #include "Projectile.h"
+#include "Kismet/KismetMathLibrary.h"
 
 // Sets default values
 ATurretActor::ATurretActor()
@@ -77,41 +78,41 @@ void ATurretActor::Tick(float DeltaTime)
 	if (!ProjectileClass)
 		return;
 
-	if(&& FVector::Distance(GetActorLocation(), TurretTarget->GetActorLocation()) <= TurretRange)
+	// Check if we can shoot AND if the target is in range of being shot
+	if(FVector::Distance(GetActorLocation(), TurretTarget->GetActorLocation()) <= TurretRange)
 	{
-	}
+		FVector Location = GetActorLocation();
+		FVector Direction = TurretTarget->GetActorLocation() - Location;
+		Direction.Normalize();
+		FVector Forward = GetActorForwardVector();
 
-	FVector Location = GetActorLocation();
-	FVector Direction = TurretTarget->GetActorLocation() - Location;
-	Direction.Normalize();
-	FVector Forward = GetActorForwardVector();
+		float RotationAngleRad = FMath::Acos(Forward.Dot(Direction));
 
-	float RotationAngleRad = FMath::Acos(Forward.Dot(Direction));
+		float RotationAngleDeg = FMath::RadiansToDegrees(RotationAngleRad);
 
-	float RotationAngleDeg = FMath::RadiansToDegrees(RotationAngleRad);
+		// If the player is within FOV
+		if(RotationAngleDeg <= FieldOfView)
+		{
+			FRotator XRotation = UKismetMathLibrary::MakeRotFromX(Direction);
+			TankTurret->SetRelativeRotation(XRotation - GetActorRotation());
+			
+			if (bCanShoot)
+			{
+				FActorSpawnParameters SpawnParameters = FActorSpawnParameters();
+				SpawnParameters.bNoFail = false;
+				SpawnParameters.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
 
-	if(RotationAngleDeg <= FieldOfView)
-	{
-		FRotator XRotation = UKismetMathLibrary::MakeRotFromX(Direction);
-		TankTurret->SetRelativeRotation(XRotation - GetActorRotation());
-	}
-	
-	if (Projectile)
-	{
-		Projectile->Parent = this;
-		bCanShoot = false;
-	}
+				FVector SpawnLocation = BulletOffset->GetComponentLocation();
+				FRotator ProjectileRot = Direction.Rotation();
+				AProjectile* Projectile = Cast<AProjectile>(GetWorld()->SpawnActor(ProjectileClass, &SpawnLocation, &ProjectileRot, SpawnParameters));
 
-	if (bCanShoot)
-	{
-		FActorSpawnParameters SpawnParameters = FActorSpawnParameters();
-		SpawnParameters.bNoFail = false;
-		SpawnParameters.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
-
-		FVector SpawnLocation = BulletOffset->GetComponentLocation();
-		FRotator ProjectileRot = Direction.Rotation();
-		AProjectile* Projectile = Cast<AProjectile>(GetWorld()->SpawnActor(ProjectileClass, &SpawnLocation, &ProjectileRot, SpawnParameters));
-
+				if (Projectile)
+				{
+					Projectile->Parent = this;
+					bCanShoot = false;
+				}
+			}
+		}
 	}
 }
 
