@@ -11,6 +11,7 @@
 #include "InputActionValue.h"
 #include "InventoryWidget.h"
 #include "ItemObject.h"
+#include "Projectile.h"
 #include "A01_TankGamePlayerPawn.generated.h"
 
 
@@ -101,6 +102,34 @@ public:
 	float CurrentHealth = 100;
 	
 	void DamageTank(float Damage);
+
+	// Input Actions
+	UPROPERTY(EditAnywhere)
+		UInputAction* ShootAction;
+	UPROPERTY(EditAnywhere)
+		UInputAction* TurnAction;
+	UPROPERTY(EditAnywhere)
+		UInputAction* RotateTurretAction;
+
+	// Store reference to Projectile Class
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	TSubclassOf<class AProjectile> ProjectileClass;
+
+	// Store scene component for barrel offset
+	UPROPERTY(EditAnywhere)
+	USceneComponent* TankBarrelOffset;
+
+	float TurnAxis;
+	float RotateTurretAxis;
+	UPROPERTY(EditAnywhere)
+		float TurnSpeed;
+
+	UFUNCTION()
+	void Shoot();
+	UFUNCTION()
+	void Turn(const FInputActionValue& Value);
+	UFUNCTION()
+	void RotateTurret(const FInputActionValue& Value);
 	
 protected:
 	// Called when the game starts or when spawned

@@ -4,6 +4,7 @@
 #include "A01_TankGamePlayerPawn.h"
 #include "InventoryActorComponent.h"
 
+
 // Sets default values
 AA01_TankGamePlayerPawn::AA01_TankGamePlayerPawn()
 {
@@ -51,6 +52,10 @@ AA01_TankGamePlayerPawn::AA01_TankGamePlayerPawn()
 	FollowCamera->bUsePawnControlRotation = false; // Camera does not rotate relative to arm
 
 	InventoryComponent = CreateDefaultSubobject<UInventoryActorComponent>(TEXT("Inventory Component"));
+
+	TankBarrelOffset = CreateDefaultSubobject<USceneComponent>(TEXT("Tank Barrel Offset"));
+	TankBarrelOffset->SetupAttachment(TankBarrel);
+	TurnSpeed = 90;
 }
 
 void AA01_TankGamePlayerPawn::Move(const FInputActionValue& Value)
@@ -115,6 +120,39 @@ void AA01_TankGamePlayerPawn::DamageTank(float Damage)
 	}
 }
 
+void AA01_TankGamePlayerPawn::Shoot()
+{
+	if (!ProjectileClass)
+		return;
+
+	FActorSpawnParameters SpawnParameters = FActorSpawnParameters();
+	SpawnParameters.bNoFail = false;
+	SpawnParameters.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
+
+	FRotator ProjectileRot = TankBarrel->GetRightVector().Rotation();
+	FVector BarrelOffsetLocation = TankBarrelOffset->GetRelativeLocation();
+	FVector OffsetLocation = FVector(BarrelOffsetLocation.Y, BarrelOffsetLocation.X, BarrelOffsetLocation.Z);
+	OffsetLocation = ProjectileRot.RotateVector(OffsetLocation);
+
+	FVector SpawnLocation = GetActorLocation() + OffsetLocation;
+
+	AProjectile* Projectile = Cast<AProjectile>(GetWorld()->SpawnActor(ProjectileClass, &SpawnLocation, &ProjectileRot, SpawnParameters));
+
+	if (Projectile)
+	{
+		Projectile->Parent = this;
+	}
+}
+
+void AA01_TankGamePlayerPawn::Turn(const FInputActionValue& Value)
+{
+}
+
+void AA01_TankGamePlayerPawn::RotateTurret(const FInputActionValue& Value)
+{
+}
+
+
 // Called when the game starts or when spawned
 void AA01_TankGamePlayerPawn::BeginPlay()
 {
@@ -163,6 +201,12 @@ void AA01_TankGamePlayerPawn::SetupPlayerInputComponent(UInputComponent* PlayerI
 		EnhancedInputComponent->BindAction(MoveAction, ETriggerEvent::Completed, this, &AA01_TankGamePlayerPawn::MoveEnd);
 		// Open/Close Inventory
 		EnhancedInputComponent->BindAction(InventoryAction, ETriggerEvent::Started, this, &AA01_TankGamePlayerPawn::ToggleInventory);
+		// Setup Player Input Component
+		EnhancedInputComponent->BindAction(ShootAction, ETriggerEvent::Started, this, &AA01_TankGamePlayerPawn::Shoot);
+		EnhancedInputComponent->BindAction(TurnAction, ETriggerEvent::Triggered, this, &AA01_TankGamePlayerPawn::Turn);
+		EnhancedInputComponent->BindAction(TurnAction, ETriggerEvent::Completed, this, &AA01_TankGamePlayerPawn::MoveEnd);
+		EnhancedInputComponent->BindAction(RotateTurretAction, ETriggerEvent::Triggered, this, &AA01_TankGamePlayerPawn::RotateTurret);
+		EnhancedInputComponent->BindAction(RotateTurretAction, ETriggerEvent::Completed, this, &AA01_TankGamePlayerPawn::MoveEnd);
 	}
 }
 
