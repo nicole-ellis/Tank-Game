@@ -15,6 +15,35 @@ ABasicEnemyActor::ABasicEnemyActor()
 	DamageAmount = 50;
 	EnemySpeed = 200;
 
+	// Create a Root Component to attach everything to
+	RootComponent = CreateDefaultSubobject<USceneComponent>(TEXT("Root Component"));
+
+	// Setup Tank Mesh Components
+	TankBody = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("Tank Body"));
+	TankBody->SetupAttachment(RootComponent);
+	TankTurret = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("Tank Turret"));
+	TankTurret->SetupAttachment(TankBody);
+	TankBarrel = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("Tank Barrel"));
+	TankBarrel->SetupAttachment(TankTurret);
+	// Setup each of the wheels
+	WheelLeftOne = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("Wheel Left One"));
+	WheelLeftTwo = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("Wheel Left Two"));
+	WheelLeftThree = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("Wheel Left Three"));
+	WheelLeftFour = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("Wheel Left Four"));
+	WheelRightOne = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("Wheel Right One"));
+	WheelRightTwo = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("Wheel Right Two"));
+	WheelRightThree = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("Wheel Right Three"));
+	WheelRightFour = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("Wheel Right Four"));
+
+	WheelLeftOne->SetupAttachment(TankBody);
+	WheelLeftTwo->SetupAttachment(TankBody);
+	WheelLeftThree->SetupAttachment(TankBody);
+	WheelLeftFour->SetupAttachment(TankBody);
+	WheelRightOne->SetupAttachment(TankBody);
+	WheelRightTwo->SetupAttachment(TankBody);
+	WheelRightThree->SetupAttachment(TankBody);
+	WheelRightFour->SetupAttachment(TankBody);
+
 }
 
 void ABasicEnemyActor::OnEnemyCollision(UPrimitiveComponent* OverlappedComponent, AActor* OtherActor,
