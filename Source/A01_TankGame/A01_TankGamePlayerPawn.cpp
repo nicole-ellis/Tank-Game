@@ -67,6 +67,9 @@ void AA01_TankGamePlayerPawn::Move(const FInputActionValue& Value)
 void AA01_TankGamePlayerPawn::MoveEnd()
 {
 	MovementAxis = FVector::Zero();
+
+	TurnAxis = 0;
+	RotateTurretAxis = 0;
 }
 
 void AA01_TankGamePlayerPawn::ToggleInventory()
@@ -146,10 +149,14 @@ void AA01_TankGamePlayerPawn::Shoot()
 
 void AA01_TankGamePlayerPawn::Turn(const FInputActionValue& Value)
 {
+	float InputAxis = Value.Get<float>();
+	TurnAxis = InputAxis;
 }
 
 void AA01_TankGamePlayerPawn::RotateTurret(const FInputActionValue& Value)
 {
+	float InputAxis = Value.Get<float>();
+	RotateTurretAxis = InputAxis;
 }
 
 
@@ -183,10 +190,29 @@ void AA01_TankGamePlayerPawn::Tick(float DeltaTime)
 	{
 		FVector MovementAmount = MovementAxis;
 		MovementAmount.Normalize();
+		MovementAmount = GetActorForwardVector().Rotation().RotateVector(MovementAmount);
 		MovementAmount *= TankSpeed * DeltaTime;
 
 		SetActorLocation(MovementAmount + GetActorLocation());
 	}
+
+	if (TurnAxis != 0)
+	{
+		float RotationAmount = TurnSpeed * DeltaTime * TurnAxis;
+		FRotator CurrentRotation = GetActorRotation();
+		FRotator NewRotation = CurrentRotation + FRotator(0,RotationAmount, 0);
+		SetActorRotation(NewRotation);
+		GetController()->SetControlRotation(NewRotation);
+	}
+
+	if (RotateTurretAxis != 0)
+	{
+		FRotator CurrentRotation = TankTurret->GetRelativeRotation();
+		float RotationAmount = TurnSpeed * DeltaTime * RotateTurretAxis;
+		FRotator NewRotation = CurrentRotation + FRotator(0,RotationAmount, 0);
+		TankTurret->SetRelativeRotation(NewRotation);
+	}
+		
 }
 
 // Called to bind functionality to input
