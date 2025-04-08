@@ -212,6 +212,11 @@ void AA01_TankGamePlayerPawn::Tick(float DeltaTime)
 		FRotator NewRotation = CurrentRotation + FRotator(0,RotationAmount, 0);
 		TankTurret->SetRelativeRotation(NewRotation);
 	}
+
+	if (GEngine)
+	{
+		GEngine->AddOnScreenDebugMessage(1, 2.0f, FColor::Yellow, FString::Printf(TEXT("Tank Pawn's Current Health is: %f"), CurrentHealth));
+	}
 		
 }
 
