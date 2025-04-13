@@ -8,10 +8,9 @@
 UShrinkItem::UShrinkItem()
 {
 	ItemName = "Shrink";
-	ItemDescription = "Makes you shrink for 10 seconds";
-	ShrinkAmount = .5f;
+	ItemDescription = "Suspicious rune. Might make you smaller.";
+	ShrinkAmount = 1.f;
 	ShrinkDuration = 1.f;
-	
 }
 
 void UShrinkItem::UseItem(AA01_TankGamePlayerPawn* Character)
