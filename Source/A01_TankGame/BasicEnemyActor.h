@@ -60,4 +60,18 @@ public:
 	// Called every frame
 	virtual void Tick(float DeltaTime) override;
 
+	// To control fire rate
+	FTimerHandle ShootTimerHandle;
+
+	UPROPERTY(EditAnywhere)
+	float FireRate = 2.0f;
+	UPROPERTY(EditAnywhere)
+	float ShootingRange = 400.0f;
+	UPROPERTY(EditAnywhere)
+	
+	int MaxAmmo = 10;
+	int CurrentAmmo = 10;
+
+	UPROPERTY(EditAnywhere)
+	TSubclassOf<class AProjectile> ProjectileClass;
 };

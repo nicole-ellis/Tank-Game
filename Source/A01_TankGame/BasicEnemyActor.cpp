@@ -76,6 +76,20 @@ void ABasicEnemyActor::Tick(float DeltaTime)
 	if(!Target)
 		return;
 
+	float DistanceToPlayer = FVector::Dist(GetActorLocation(), Target->GetActorLocation());
+
+	// Allows the enemy to shoot if in range of player and has ammo available
+	if(DistanceToPlayer <= ShootingRange && CurrentAmmo > 0)
+	{
+		if(!GetWorld()->GetTimerManager().IsTimerActive(ShootTimerHandle))
+		{
+			// Logic for shooting
+			FVector Direction = Target->GetActorLocation() - GetActorLocation();
+			Direction.Normalize();
+		}
+			return;
+	}
+
 	FVector Direction = Target->GetActorLocation() - GetActorLocation();
 	Direction.Z = 0;
 	Direction.Normalize();
