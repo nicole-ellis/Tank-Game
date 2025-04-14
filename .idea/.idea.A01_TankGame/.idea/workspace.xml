@@ -13,9 +13,8 @@
   <component name="ChangeListManager">
     <list default="true" id="94ef3936-aa37-46c1-966d-a72949f89507" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.A01_TankGame/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.A01_TankGame/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Content/Blueprints/BP_BasicEnemyActor.uasset" beforeDir="false" afterPath="$PROJECT_DIR$/Content/Blueprints/BP_BasicEnemyActor.uasset" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Source/A01_TankGame/BasicEnemyActor.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Source/A01_TankGame/BasicEnemyActor.cpp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Source/A01_TankGame/BasicEnemyActor.h" beforeDir="false" afterPath="$PROJECT_DIR$/Source/A01_TankGame/BasicEnemyActor.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Source/A01_TankGame/Projectile.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Source/A01_TankGame/Projectile.cpp" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -140,7 +139,7 @@
       <option name="presentableId" value="Default" />
       <updated>1744619867972</updated>
       <workItem from="1744619874136" duration="1142000" />
-      <workItem from="1744629694197" duration="4011000" />
+      <workItem from="1744629694197" duration="6172000" />
     </task>
     <servers />
   </component>

@@ -18,7 +18,7 @@ AProjectile::AProjectile()
 	MovementSpeed = 2500;
 	MaximumLifetime = 5;
 	CurrentLifetime = 0;
-	DamageAmount = 25;
+	DamageAmount = 20;
 
 }
 

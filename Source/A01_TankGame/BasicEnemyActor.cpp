@@ -4,6 +4,7 @@
 #include "BasicEnemyActor.h"
 #include "A01_TankGamePlayerPawn.h"
 #include "Kismet/KismetMathLibrary.h"
+#include "Projectile.h"
 
 // Sets default values
 ABasicEnemyActor::ABasicEnemyActor()
@@ -86,10 +87,27 @@ void ABasicEnemyActor::Tick(float DeltaTime)
 			// Logic for shooting
 			FVector Direction = Target->GetActorLocation() - GetActorLocation();
 			Direction.Normalize();
+
+			FVector SpawnLocation = GetActorLocation();
+			FRotator SpawnRotation = Direction.Rotation();
+			
+
+			AProjectile* Projectile = GetWorld()->SpawnActor<AProjectile>(ProjectileClass, SpawnLocation, SpawnRotation);
+			
+
+			if (Projectile)
+			{
+				Projectile->Parent = this;
+				CurrentAmmo--;
+			}
+
+			// Set cooldown 
+			GetWorld()->GetTimerManager().SetTimer(ShootTimerHandle, FireRate, false);
 		}
 			return;
 	}
 
+	// Move toward player if not in range
 	FVector Direction = Target->GetActorLocation() - GetActorLocation();
 	Direction.Z = 0;
 	Direction.Normalize();
@@ -99,6 +117,5 @@ void ABasicEnemyActor::Tick(float DeltaTime)
 	EnemyRotation.Pitch = 0;
 	EnemyRotation.Roll = 0;
 	SetActorLocationAndRotation(NewLocation, EnemyRotation);
-
 }
 
