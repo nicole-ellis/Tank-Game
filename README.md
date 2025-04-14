@@ -3,4 +3,8 @@
 FIT2096 - Games Programming Assignment 1
 
 ## Notes
+### Week 2 Extension Task
 - As the player is unable to stack powerups (Shrink 50% then 50% again) the rune will just be removed without effect if the player attempts to use two powerups. This could be refined so that the item isn't removed, however for for the assignment purpose a simpler implementation was chosen.
+
+### Week 3 Extension Task
+- Added separate classes for LoopingMoveableTankActor and ReversingMoveableTankActor. Although they are simple classes (looping actor has no differences), I thought that it would be better for differentiation.
