@@ -8,3 +8,5 @@ FIT2096 - Games Programming Assignment 1
 
 ### Week 3 Extension Task
 - Added separate classes for LoopingMoveableTankActor and ReversingMoveableTankActor. Although they are simple classes (looping actor has no differences), I thought that it would be better for differentiation.
+- Added logic to avoid repeating waypoints.
+- Commented out Super::Tick(DeltaTime) to prevent an increase in speed for reversing tank.
