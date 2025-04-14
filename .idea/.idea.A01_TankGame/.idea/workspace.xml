@@ -13,7 +13,6 @@
   <component name="ChangeListManager">
     <list default="true" id="41643b50-2b37-4d7f-872a-0a4375c0cdb9" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.A01_TankGame/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.A01_TankGame/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Content/Blueprints/BP_MoveableTankActor.uasset" beforeDir="false" afterPath="$PROJECT_DIR$/Content/Blueprints/BP_MoveableTankActor.uasset" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Content/Levels/MainLevel.umap" beforeDir="false" afterPath="$PROJECT_DIR$/Content/Levels/MainLevel.umap" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -142,7 +141,7 @@
       <option name="presentableId" value="Default" />
       <updated>1744553208229</updated>
       <workItem from="1744553211108" duration="6049000" />
-      <workItem from="1744599121095" duration="5831000" />
+      <workItem from="1744599121095" duration="10345000" />
     </task>
     <servers />
   </component>
