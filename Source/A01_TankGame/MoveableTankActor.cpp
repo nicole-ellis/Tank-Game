@@ -71,6 +71,12 @@ void AMoveableTankActor::Tick(float DeltaTime)
 	{
 		NewLocation = Waypoints[GoalIndex];
 		GoalIndex++;
+
+		// If we have reached the final waypoint, return to 0 and loop from the start
+		if (GoalIndex >= Waypoints.Num())
+		{
+			GoalIndex = 0;
+		}
 	}
 
 	SetActorLocation(NewLocation);

@@ -13,11 +13,7 @@
   <component name="ChangeListManager">
     <list default="true" id="41643b50-2b37-4d7f-872a-0a4375c0cdb9" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.A01_TankGame/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.A01_TankGame/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Content/Blueprints/BP_ShrinkItem.uasset" beforeDir="false" afterPath="$PROJECT_DIR$/Content/Blueprints/BP_ShrinkItem.uasset" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Source/A01_TankGame/A01_TankGamePlayerPawn.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Source/A01_TankGame/A01_TankGamePlayerPawn.cpp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Source/A01_TankGame/A01_TankGamePlayerPawn.h" beforeDir="false" afterPath="$PROJECT_DIR$/Source/A01_TankGame/A01_TankGamePlayerPawn.h" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Source/A01_TankGame/ShrinkItem.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Source/A01_TankGame/ShrinkItem.cpp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Source/A01_TankGame/ShrinkItem.h" beforeDir="false" afterPath="$PROJECT_DIR$/Source/A01_TankGame/ShrinkItem.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Source/A01_TankGame/MoveableTankActor.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Source/A01_TankGame/MoveableTankActor.cpp" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -142,7 +138,7 @@
       <option name="presentableId" value="Default" />
       <updated>1744553208229</updated>
       <workItem from="1744553211108" duration="6049000" />
-      <workItem from="1744599121095" duration="2774000" />
+      <workItem from="1744599121095" duration="4429000" />
     </task>
     <servers />
   </component>
