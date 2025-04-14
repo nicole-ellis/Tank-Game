@@ -19,10 +19,12 @@ protected:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	float ShrinkDuration;
 
-	FTimerHandle BoostTimer;
+	FTimerHandle ShrinkTimer;
 
 	UPROPERTY(EditAnywhere)
 	AA01_TankGamePlayerPawn* AffectedCharacter;
+
+	FVector OriginalScale;
 
 public:
 	UShrinkItem();

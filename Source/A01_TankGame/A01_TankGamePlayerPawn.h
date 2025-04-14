@@ -57,9 +57,6 @@ public:
 	UPROPERTY(EditAnywhere)
 	float TankSpeed;
 
-	UPROPERTY(EditAnywhere)
-	float TankSize;
-
 	// Called when the actions are triggered
 	UFUNCTION()
 		void Move(const FInputActionValue& Value);

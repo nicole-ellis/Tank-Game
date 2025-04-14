@@ -195,6 +195,7 @@ void AA01_TankGamePlayerPawn::Tick(float DeltaTime)
 
 		SetActorLocation(MovementAmount + GetActorLocation());
 	}
+	
 
 	if (TurnAxis != 0)
 	{
@@ -204,6 +205,7 @@ void AA01_TankGamePlayerPawn::Tick(float DeltaTime)
 		SetActorRotation(NewRotation);
 		GetController()->SetControlRotation(NewRotation);
 	}
+	
 
 	if (RotateTurretAxis != 0)
 	{

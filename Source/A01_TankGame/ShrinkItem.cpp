@@ -20,8 +20,15 @@ void UShrinkItem::UseItem(AA01_TankGamePlayerPawn* Character)
 	if(Character)
 	{
 		AffectedCharacter = Character;
-		AffectedCharacter->TankSize += ShrinkAmount;
-		Character->GetWorld()->GetTimerManager().SetTimer(BoostTimer, this, &UShrinkItem::OnShrinkEnd, ShrinkDuration, false);
+		OriginalScale = Character->GetActorScale3D();
+
+		// To not allow player to stack shrink powerup
+		if (OriginalScale.Equals(FVector(0.5f)))
+			return;
+
+		Character->SetActorScale3D(OriginalScale * 0.5f);
+		
+		Character->GetWorld()->GetTimerManager().SetTimer(ShrinkTimer, this, &UShrinkItem::OnShrinkEnd, ShrinkDuration, false);
 	}
 }
 
@@ -29,7 +36,7 @@ void UShrinkItem::OnShrinkEnd()
 {
 	if (AffectedCharacter)
 	{
-		AffectedCharacter->TankSize += ShrinkAmount;
+		AffectedCharacter->SetActorScale3D(OriginalScale);
 		AffectedCharacter = nullptr;
 	}
 }
