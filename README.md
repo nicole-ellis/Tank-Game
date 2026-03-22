@@ -12,5 +12,4 @@ FIT2096 - Games Programming Assignment 1
 - Commented out Super::Tick(DeltaTime) to prevent an increase in speed for reversing tank.
 
 ### Week 4 Extension Task
-- Chose to alter the BasicEnemyActor instead of TurretActor as BasicEnemyActor was being spawned, therefore I did have to repeat some code I could have pulled.
-- Was unable to complete tasks 2 and 3 :(
+- Chose to alter the BasicEnemyActor instead of TurretActor as BasicEnemyActor was being spawned
