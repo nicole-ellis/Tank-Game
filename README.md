@@ -1,15 +1,67 @@
-# A01_TankGame
+# Tank Gameplay Systems (Unreal Engine, C++)
 
-FIT2096 - Games Programming Assignment 1
+## Overview
+This project implements core gameplay systems in Unreal Engine using C++, including player control, enemy behaviour, and basic AI movement.
 
-## Notes
-### Week 2 Extension Task
-- As the player is unable to stack powerups (Shrink 50% then 50% again) the rune will just be removed without effect if the player attempts to use two powerups. This could be refined so that the item isn't removed, however for for the assignment purpose a simpler implementation was chosen.
+It focuses on building modular and extensible systems that support interactive combat scenarios.
 
-### Week 3 Extension Task
-- Added separate classes for LoopingMoveableTankActor and ReversingMoveableTankActor. Although they are simple classes (looping actor has no differences), I thought that it would be better for differentiation.
-- Added logic to avoid repeating waypoints.
-- Commented out Super::Tick(DeltaTime) to prevent an increase in speed for reversing tank.
+---
 
-### Week 4 Extension Task
-- Chose to alter the BasicEnemyActor instead of TurretActor as BasicEnemyActor was being spawned
+## Features
+
+- Player-controlled tank with responsive input handling
+- Modular enemy movement system (looping & reversing behaviours)
+- Waypoint-based navigation for AI movement
+- Combat system with targeting and shooting logic
+
+---
+
+## Systems Implemented
+
+### Player System
+- Handles tank movement and firing logic
+- Processes player input and translates it into gameplay actions
+
+### Enemy Behaviour System
+- Modular enemy movement patterns:
+  - Looping movement
+  - Reversing movement
+- Designed for extensibility with additional behaviours
+
+### Combat System
+- Shooting system for both player and enemy actors
+- Range-based engagement logic
+
+---
+
+## Technical Highlights
+
+- Separation of player and enemy logic into distinct classes
+- Use of inheritance for different enemy behaviours
+- AI decision-making based on distance-based engagement logic
+- Designed systems with extensibility in mind, allowing new enemy behaviours to be added with minimal changes to existing code
+
+---
+
+## Learnings
+
+This project helped establish a strong foundation in:
+- Unreal Engine C++ architecture
+- Gameplay system design
+- Structuring code for extensibility
+
+---
+
+## Future Improvements
+
+- Implement defensive mechanics (e.g. shields system)
+- Expand enemy spawning to support runtime generation
+- Introduce structured debugging and logging systems
+
+---
+
+## Technologies
+
+- Unreal Engine 5
+- C++
+- Object-Oriented Programming (OOP)
